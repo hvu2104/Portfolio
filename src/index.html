@@ -736,7 +736,7 @@
     const PAPERS = 'https://drive.google.com/drive/folders/1aqw_ZRprHcV5qvV1UGHtV3PT-cuIz0ea';
     const gh = (repo) => `https://hvu2104.github.io/${repo}/`;
     const site = (title, tag, img, href, badge) => ({ title, tag, img: W + `web-${img}.jpg`, badge, links: [{ label: 'Mở website', href }] });
-    const vid = (title, tag, file, portrait, badge, hot) => ({ title, tag, img: V + `${file}-poster.jpg`, video: V + `${file}.mp4`, portrait, badge, hot });
+    const vid = (title, tag, file, portrait, badge, hot) => ({ title, tag, img: V + `thumbs/${file}.jpg`, video: V + `${file}.mp4`, portrait, badge, hot });
 
     const WORK = {
       ai: { label: 'AI Research', items: [
@@ -789,7 +789,10 @@
         site('A little invitation', 'Thiệp mời web · cinematic', 'invite', gh('invite'), 'Thiệp'),
       ] },
       uiux: { label: 'UI/UX Design', items: [
-        { title: 'Senvielab — Design system', tag: 'Figma · design system & bộ nhận diện', badge: 'Mới nhất', hot: true, img: W + 'ui-senvie-ds.jpg', full: '../images/work/ui-senvie-ds.jpg',
+        { title: 'Senvie App', tag: 'Figma · app mobile chăm sóc da', badge: 'Mới nhất', hot: true, img: W + 'ui-senvie-app.jpg',
+          desc: 'App mobile cho Senvielab: quiz “Da mình thuộc nhóm nào?”, soi da AI, nhật ký da, voucher, sự kiện và shop trong app — kèm design system riêng và prototype bấm thử được.',
+          links: [{ label: 'Xem prototype', href: 'https://www.figma.com/proto/MJ2YlEZJokIDidAGCOtD2z/Senvielab_app?page-id=0%3A1&scaling=contain&content-scaling=fixed&hide-ui=1' }] },
+        { title: 'Senvielab — Design system', tag: 'Figma · design system & bộ nhận diện', img: W + 'ui-senvie-ds.jpg', full: '../images/work/ui-senvie-ds.jpg',
           desc: 'Hệ thống thiết kế cho Senvielab: màu, typography, component và ứng dụng lên các ấn phẩm của chiến dịch.',
           links: [{ label: 'Mở Figma', href: 'https://www.figma.com/design/pXgISxWweRiNap7MKoMxbr/Senvielab_ev1' }] },
         { title: 'Hiểu Da Mình — Concept triển lãm', tag: 'Figma · concept & slide pitch', img: W + 'ui-hieudaminh.jpg',
@@ -809,18 +812,31 @@
       ] },
       editor: { label: 'Editor', limit: 8, items: [
         vid('Love Game', 'MV pixel art', 'love-game-pixel', true, '★ Nổi bật', true),
+        vid('SenvieLab — Tổ chức bí ẩn', 'Motion graphic 9:16', 'senvielab-to-chuc-bi-an', true, 'Mới'),
+        vid('SenvieLab — Every skin story', 'Motion graphic 9:16', 'senvielab-every-skin-story', true),
         vid('Whodunit?', 'Phim tài liệu · 10 phút', 'whodunit', false, 'Mới'),
         vid('TheraHome', 'Quảng cáo sức khoẻ · 2 phút 46', 'therahome', true, 'Mới'),
         vid('Nữ chính', 'Edit nhân vật', 'nu-chinh', false),
         vid('Gym tour Kim Phụng', 'Video gym / PT', 'gym-tour', true),
         vid('Back day', 'Video gym / PT', 'back-day', true),
         vid('Mất tích', 'Lyric video 9:16', 'mat-tich', true),
-        vid('Công việc đầu tiên', 'TikTok · AI voice', 'first-job', true),
+        vid('3 triệu đầu tiên & 2 job remote', 'TikTok · AI voice', 'first-job-tiktok', true),
+        vid('Dưa chuột Holafresh', 'Quảng cáo TikTok', 'duachuot-holafresh', true),
+        vid('Squishy sỉ', 'Quảng cáo TikTok', 'squishy-si', true),
+        vid('Anh chỉ là người thay thế', 'TikTok · truyện ngắn', 'anh-chi-la-nguoi-thay-the', true),
+        vid('Quy tắc trực đêm — Tập 1', 'TikTok · series', 'quy-tac-truc-dem-tap-1', true),
         vid('Haru', 'Vlog nhóm', 'haru', false),
         vid('Những đứa trẻ', 'Short film 9:16', 'nhung-dua-tre', true),
         vid('FPT Shop × TECNO Esports', 'Vlog sự kiện brand', 'fpt-tecno-esports', true),
         vid('Bùa yêu neon', 'Lyric video', 'bua-yeu-neon', true),
         vid('Landmark 81 — GDU trong tôi', 'Vlog', 'landmark81-gdu', false),
+        vid('Ninh Bình', 'Phóng sự du lịch', 'ninh-binh', false),
+        vid('Bát Tràng', 'Phóng sự làng nghề', 'bat-trang', false),
+        vid('Sài Gòn trong tôi', 'Vlog', 'sai-gon-trong-toi', false),
+        vid('Bác Hồ', 'Phóng sự', 'han-bac-ho', false),
+        vid('Halftime', 'Vlog sự kiện', 'halftime', false),
+        vid('Fen', 'Vlog', 'fen', false),
+        vid('CV — Hà Trang', 'Video CV', 'cv-ha-trang', false),
         vid('Guest intro — Hà Trang', 'Intro khách mời', 'guest-intro-hatrang', false),
         vid('Bánh bạc đẩu', 'Quảng cáo ẩm thực', 'banh-bac-dau', false),
         vid('Lê Hoàng Vũ — Intro', 'Video giới thiệu bản thân', 'le-hoang-vu-intro', false),
