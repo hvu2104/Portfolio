@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <radialGradient id="g" cx="30%" cy="20%" r="90%"><stop offset="0" stop-color="#2a2014"/><stop offset="1" stop-color="#0b0a08"/></radialGradient>
+    <g id="grain"><ellipse rx="34" ry="12" fill="#e0b25c"/><ellipse rx="34" ry="12" fill="none" stroke="#8a6224" stroke-width="2"/><line x1="-30" y1="0" x2="30" y2="0" stroke="#b9873a" stroke-width="1.5"/></g>
+  </defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <g opacity="0.9">
+    <use href="#grain" transform="translate(150 140) rotate(-20)"/>
+    <use href="#grain" transform="translate(260 110) rotate(35)"/>
+    <use href="#grain" transform="translate(220 230) rotate(5)"/>
+    <use href="#grain" transform="translate(120 300) rotate(60)"/>
+    <use href="#grain" transform="translate(330 300) rotate(-40)"/>
+    <use href="#grain" transform="translate(380 170) rotate(80)"/>
+    <use href="#grain" transform="translate(250 380) rotate(-10)"/>
+  </g>
+  <g fill="none" stroke="#ff3b1d" stroke-width="2.5">
+    <rect x="104" y="114" width="92" height="52"/><rect x="176" y="208" width="88" height="44"/><rect x="290" y="268" width="80" height="64"/>
+  </g>
+  <g stroke="#ff3b1d" stroke-width="2"><line x1="176" y1="270" x2="264" y2="270"/><line x1="176" y1="264" x2="176" y2="276"/><line x1="264" y1="264" x2="264" y2="276"/></g>
+  <text x="220" y="292" fill="#ff3b1d" font-family="Arial" font-size="15" text-anchor="middle">L = 7.42 mm</text>
+  <g font-family="Arial" fill="#f3f1ea">
+    <text x="470" y="170" font-size="20" fill="#807f78" letter-spacing="3">PADDY GRAIN SIZE</text>
+    <text x="470" y="240" font-size="64" font-weight="700">mAP50 0.99</text>
+    <text x="470" y="290" font-size="30">Dice 0.98 · MAE 0.38 mm</text>
+    <text x="470" y="330" font-size="22" fill="#807f78">YOLOv8 vs U-Net / U-Net++ / ResNet</text>
+  </g>
+</svg>

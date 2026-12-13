@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <radialGradient id="g" cx="30%" cy="20%" r="90%"><stop offset="0" stop-color="#10241a"/><stop offset="1" stop-color="#070b09"/></radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <!-- multispectral band stack -->
+  <g transform="translate(90 110)">
+    <rect x="48" y="48" width="230" height="230" rx="10" fill="#5a1a1a" opacity="0.8"/>
+    <rect x="32" y="32" width="230" height="230" rx="10" fill="#1f5a2c" opacity="0.85"/>
+    <rect x="16" y="16" width="230" height="230" rx="10" fill="#1d2f6b" opacity="0.9"/>
+    <rect x="0" y="0" width="230" height="230" rx="10" fill="#0f1a14" stroke="#3ccf6e" stroke-width="2"/>
+    <g transform="translate(115 120)" fill="#3ccf6e">
+      <path d="M0 70 C-70 40 -80 -40 0 -80 C80 -40 70 40 0 70Z" opacity="0.9"/>
+      <path d="M0 70 C-40 30 -110 10 -95 -45 C-50 -40 -20 0 0 70Z" opacity="0.65"/>
+      <path d="M0 70 C40 30 110 10 95 -45 C50 -40 20 0 0 70Z" opacity="0.65"/>
+      <path d="M0 70 L0 -70" stroke="#0f1a14" stroke-width="3"/>
+    </g>
+  </g>
+  <g font-family="Arial" fill="#f3f1ea">
+    <text x="440" y="170" font-size="20" fill="#807f78" letter-spacing="3">LETTUCE NITROGEN</text>
+    <text x="440" y="240" font-size="64" font-weight="700">R² 0.98</text>
+    <text x="440" y="290" font-size="30">SVR · multispectral</text>
+    <text x="440" y="330" font-size="22" fill="#807f78">Raspberry Pi 4B · ThingsBoard IoT</text>
+  </g>
+</svg>

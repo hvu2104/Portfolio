@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hoàng Vũ — UI/UX Designer &amp; Editor</title>
+  <title>Hoàng Vũ — AI Research · Web Dev · UI/UX · Editor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
@@ -276,63 +276,52 @@
     .chip { padding: 0.5rem 1rem; border: 1px solid var(--line-strong); border-radius: 9999px; font-size: 1rem; transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s; }
     .chip:hover { background: var(--accent); border-color: var(--accent); color: var(--background); transform: translateY(-3px); }
 
-    /* ACHIEVEMENTS */
-    .proof-grid { margin-top: 4rem; align-items: center; }
-    .proof-tab { display: flex; align-items: baseline; gap: 1.25rem; width: 100%; padding: 1.5rem 0; border-top: 1px solid var(--line); text-align: left; }
-    .proof-tabs li:last-child .proof-tab { border-bottom: 1px solid var(--line); }
-    .proof-tab-index { font-size: var(--text-eyebrow); font-variant-numeric: tabular-nums; letter-spacing: 0.18em; color: var(--muted); transition: color 0.3s; }
-    .proof-tab-name { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.01em; color: var(--muted); transition: color 0.3s; }
-    .proof-tab-sub { margin-top: 0.25rem; font-size: var(--text-eyebrow); text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted); opacity: 0.7; }
-    .proof-tab-rule { height: 1px; width: 0; margin-left: auto; align-self: center; background: var(--accent); transition: width 0.3s ease; }
-    .proof-tab:hover .proof-tab-name { color: var(--foreground); }
-    .proof-tab.is-active .proof-tab-index { color: var(--accent); }
-    .proof-tab.is-active .proof-tab-name { color: var(--foreground); }
-    .proof-tab.is-active .proof-tab-rule { width: 2.5rem; }
+    /* WORK — four categories of project cards */
+    .btn-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.2rem; border: 1px solid var(--line-strong); border-radius: 9999px; font-weight: 500; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+    .btn-pill:hover, .btn-pill.is-primary { background: var(--accent); border-color: var(--accent); color: var(--background); }
+    .btn-pill.is-primary:hover { background: var(--foreground); border-color: var(--foreground); }
+    .work-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2.5rem; }
+    .work-jump .chip b { color: var(--accent); font-weight: 600; margin-left: 0.25rem; }
+    .work-jump .chip:hover b { color: inherit; }
+    .work-cat { margin-top: 7rem; scroll-margin-top: 6rem; }
+    .work-head { display: grid; gap: 1.25rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+    @media (min-width: 1024px) { .work-head { grid-template-columns: auto 1fr auto; align-items: end; column-gap: var(--gutter); } }
+    .work-num { font-family: var(--font-display); font-size: 5rem; line-height: 0.8; color: var(--accent); }
+    .work-title { font-family: var(--font-display); font-size: 3.25rem; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em; }
+    .work-desc { margin-top: 0.75rem; max-width: 56ch; }
+    .work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .work-grid.is-portrait { grid-template-columns: repeat(auto-fill, minmax(min(46%, 13rem), 1fr)); gap: 1rem; }
+    .work-card { position: relative; display: flex; flex-direction: column; text-align: left; border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden; background: var(--surface); transition: border-color 0.3s, transform 0.45s cubic-bezier(0.16,1,0.3,1); }
+    .work-card[hidden] { display: none; }
+    .work-card:hover, .work-card:focus-visible { border-color: var(--accent); transform: translateY(-4px); }
+    .work-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .work-cover { position: relative; aspect-ratio: 16/10; overflow: hidden; background: #000; }
+    .is-portrait .work-cover { aspect-ratio: 4/5; }
+    .work-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top center; filter: saturate(0.85); transition: transform 0.7s cubic-bezier(0.16,1,0.3,1), filter 0.5s; }
+    .is-portrait .work-cover img { object-position: center; }
+    .work-card:hover .work-cover img { transform: scale(1.06); filter: none; }
+    .work-cover::after { content: "Xem chi tiết ↗"; position: absolute; right: 0.75rem; bottom: 0.75rem; padding: 0.4rem 0.8rem; border-radius: 9999px; background: var(--accent); color: var(--background); font-size: 0.8125rem; font-weight: 600; opacity: 0; transform: translateY(8px); transition: opacity 0.3s, transform 0.3s; }
+    .is-portrait .work-cover::after { content: "▶ Xem video"; }
+    .work-card:hover .work-cover::after, .work-card:focus-visible .work-cover::after { opacity: 1; transform: none; }
+    @media (hover: none) { .work-cover::after { opacity: 1; transform: none; } }
+    .work-badge { position: absolute; top: 0.75rem; left: 0.75rem; z-index: 1; padding: 0.3rem 0.7rem; border-radius: 9999px; background: rgba(8,8,10,0.78); backdrop-filter: blur(6px); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .work-badge.is-hot { background: var(--accent); color: var(--background); }
+    .work-body { padding: 1rem 1.25rem 1.25rem; }
+    .work-name { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+    .work-tag { margin-top: 0.35rem; font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
+    .work-more { display: flex; margin: 2rem auto 0; }
 
-    .proof-stage {
-      --fw: min(22rem, 72vw); --fh: 32rem; --r: calc(var(--fw) * 0.95);
-      position: relative; height: calc(var(--fh) + 4rem); perspective: 1600px; overflow: hidden;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-              mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-    }
-    .proof-ring {
-      position: absolute; left: 50%; top: 50%; width: var(--fw); height: var(--fh);
-      margin-left: calc(var(--fw) / -2); margin-top: calc(var(--fh) / -2);
-      transform-style: preserve-3d;
-      transform: translateZ(calc(var(--r) * -1)) rotateX(var(--rx, 0deg)) rotateY(calc(var(--angle, 0deg) + var(--ry, 0deg)));
-      transition: transform 900ms cubic-bezier(0.16,1,0.3,1);
-    }
-    .proof-face {
-      position: absolute; inset: 0; display: flex; flex-direction: column; padding: 2rem; overflow: hidden;
-      border-radius: 1rem; border: 1px solid var(--line-strong); cursor: pointer;
-      background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent) 0%, transparent), transparent 60%), linear-gradient(160deg, var(--surface-2), var(--surface));
-      transform: rotateY(calc(var(--i) * 60deg)) translateZ(var(--r));
-      backface-visibility: hidden; opacity: 0.3; transition: opacity 600ms ease-out, border-color 600ms ease-out, background 600ms ease-out;
-    }
-    .proof-face.is-active {
-      opacity: 1; border-color: color-mix(in srgb, var(--accent) 70%, transparent); cursor: default;
-      background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), linear-gradient(160deg, var(--surface-2), var(--surface));
-    }
-    .proof-face-top { display: flex; align-items: center; justify-content: space-between; }
-    .proof-num { font-family: var(--font-display); font-size: 1.75rem; line-height: 1; color: var(--accent); }
-    .proof-glyph { flex: 1; min-height: 0; overflow: hidden; display: grid; place-items: center; font-family: var(--font-display); font-size: 8.5rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--line-strong); transition: -webkit-text-stroke-color 600ms; }
-    .proof-face.is-active .proof-glyph { -webkit-text-stroke-color: var(--accent); }
-    .proof-title { font-family: var(--font-display); font-size: 3.25rem; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em; }
-    .proof-face p { margin-top: 0.75rem; }
-    .proof-cta { display: inline-flex; align-items: center; gap: 0.5rem; align-self: flex-start; margin-top: 1.5rem; padding: 0.75rem 1.25rem; border: 1px solid var(--line-strong); border-radius: 9999px; font-weight: 500; transition: background 0.3s, color 0.3s, border-color 0.3s; }
-    .proof-cta:hover { background: var(--accent); border-color: var(--accent); color: var(--background); }
-    .proof-cta:hover .text-accent { color: inherit; }
-    .proof-face:not(.is-active) .proof-cta { pointer-events: none; }
-    .proof-ctas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
-    .proof-ctas .proof-cta { margin-top: 0; padding: 0.5rem 0.875rem; font-size: 0.9375rem; }
-    .proof-cta.is-pending { color: var(--muted); border-style: dashed; pointer-events: none; }
-    .proof-media { flex: 0 1 auto; min-height: 0; aspect-ratio: 16/9; margin: auto 0 1.25rem; border-radius: 0.5rem; overflow: hidden; background: #000; border: 1px solid var(--line); }
-    .proof-media video { width: 100%; height: 100%; object-fit: cover; }
-    .proof-media.is-poster { display: block; width: 100%; aspect-ratio: 16/10; padding: 0.75rem; cursor: zoom-in; background: radial-gradient(80% 80% at 50% 40%, color-mix(in srgb, var(--accent) 25%, transparent), #000); }
-    .proof-media.is-poster img { height: 100%; margin: 0 auto; border-radius: 0.25rem; box-shadow: 0 0.75rem 1.5rem rgba(0,0,0,0.6); transform: rotate(-3deg); transition: transform 500ms cubic-bezier(0.16,1,0.3,1); }
-    .proof-media.is-poster:hover img { transform: rotate(0deg) scale(1.04); }
-    .proof-face:not(.is-active) .proof-media { pointer-events: none; }
-
+    /* detail panel inside the lightbox */
+    .detail { display: grid; width: min(68rem, 92vw); max-height: 90vh; overflow: auto; overscroll-behavior: contain; border-radius: 0.75rem; }
+    @media (min-width: 900px) { .detail { grid-template-columns: 1.5fr 1fr; } .detail.is-portrait { grid-template-columns: auto 1fr; } }
+    .detail-media { display: grid; place-items: center; min-height: 14rem; background: #000; }
+    .lightbox-body .detail-media img, .lightbox-body .detail-media video { width: 100%; max-height: 80vh; object-fit: contain; border-radius: 0; }
+    .lightbox-body .detail.is-portrait .detail-media video { width: auto; max-width: min(26rem, 88vw); }
+    .detail-info { display: flex; flex-direction: column; gap: 1rem; padding: 2rem; }
+    .detail-info h3 { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em; }
+    .detail-stats { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .detail-stats .chip { font-size: 0.875rem; padding: 0.4rem 0.8rem; }
+    .detail-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.5rem; }
     .lightbox { margin: auto; max-width: min(92vw, 70rem); max-height: 92vh; padding: 0; border: 1px solid var(--line-strong); border-radius: 0.75rem; background: var(--surface); color: var(--foreground); overflow: visible; }
     .lightbox::backdrop { background: rgba(8,8,10,0.85); backdrop-filter: blur(6px); }
     .lightbox[open] { animation: lightbox-in 420ms cubic-bezier(0.16,1,0.3,1); }
@@ -341,36 +330,6 @@
     .lightbox-close { position: absolute; top: -1rem; right: -1rem; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 9999px; background: var(--accent); color: var(--background); font-size: 1.125rem; }
     @media (max-width: 639px) { .lightbox-close { top: 0.5rem; right: 0.5rem; } }
     .lightbox-body video { max-height: 80vh; } /* leaves room for the back button */
-    .lightbox-embed { display: block; width: min(325px, 86vw); height: min(740px, 82vh); border: 0; border-radius: 0.75rem; background: #000; }
-    .lightbox-back { display: block; padding: 0.75rem 1rem; font-size: var(--text-eyebrow); text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted); transition: color 0.3s; }
-    .lightbox-back:hover { color: var(--accent); }
-    .video-list { width: min(36rem, 88vw); max-height: 88vh; overflow-y: auto; overscroll-behavior: contain; padding: 2rem; }
-    .video-list .eyebrow, .lightbox-back { padding-right: 3.5rem; } /* room for the close button */
-    .video-list ul { margin-top: 1.5rem; border-top: 1px solid var(--line); }
-    .video-list button { display: flex; align-items: baseline; gap: 1rem; width: 100%; padding: 1.25rem 0; border-bottom: 1px solid var(--line); text-align: left; }
-    .vl-num { font-size: var(--text-eyebrow); letter-spacing: 0.18em; color: var(--accent); font-variant-numeric: tabular-nums; }
-    .vl-title { flex: 1; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; transition: color 0.3s; }
-    .vl-tag { font-size: var(--text-eyebrow); text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted); }
-    .video-list button:hover .vl-title { color: var(--accent); }
-    .proof-controls { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 1rem; }
-    .proof-hint { font-size: var(--text-eyebrow); text-transform: uppercase; letter-spacing: 0.22em; color: var(--accent); }
-    .proof-stage { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
-    .proof-ring.is-dragging { transition: none; }
-    .proof-stage:has(.is-dragging) { cursor: grabbing; }
-
-    /* mobile: tabs become a swipeable strip of pills */
-    @media (max-width: 1023px) {
-      .proof-tabs { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
-      .proof-tabs::-webkit-scrollbar { display: none; }
-      .proof-tabs li { flex-shrink: 0; }
-      .proof-tab, .proof-tabs li:last-child .proof-tab { align-items: center; gap: 0.5rem; padding: 0.625rem 1rem; border: 1px solid var(--line-strong); border-radius: 9999px; }
-      .proof-tab.is-active { border-color: var(--accent); }
-      .proof-tab-name { font-size: 1rem; white-space: nowrap; }
-      .proof-tab-sub, .proof-tab-rule { display: none; }
-      .proof-grid { gap: 2rem; }
-    }
-    .proof-counter { font-size: var(--text-eyebrow); font-variant-numeric: tabular-nums; letter-spacing: 0.22em; color: var(--muted); }
-
     /* REDUCED MOTION */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
@@ -400,7 +359,10 @@
       </a>
       <ul class="desktop-links">
         <li><a href="#profile" class="nav-link">Hồ sơ</a></li>
-        <li><a href="#achievements" class="nav-link">Thành tích</a></li>
+        <li><a href="#ai" class="nav-link">AI</a></li>
+        <li><a href="#web" class="nav-link">Web</a></li>
+        <li><a href="#uiux" class="nav-link">UI/UX</a></li>
+        <li><a href="#editor" class="nav-link">Editor</a></li>
         <li><a href="https://www.tiktok.com/@leeminwho2104" class="nav-link text-accent" target="_blank" rel="noreferrer noopener">TikTok ↗</a></li>
       </ul>
       <button class="burger" id="burger-btn">
@@ -419,7 +381,7 @@
   <div id="mobile-menu" class="mobile-menu">
     <div class="mobile-menu-links">
        <a href="#profile" class="mobile-link" style="transition-delay: 180ms">Hồ sơ</a>
-       <a href="#achievements" class="mobile-link" style="transition-delay: 240ms">Thành tích</a>
+       <a href="#work" class="mobile-link" style="transition-delay: 240ms">Dự án</a>
        <a href="https://www.tiktok.com/@leeminwho2104" class="mobile-link text-accent" style="transition-delay: 300ms" target="_blank" rel="noreferrer noopener">TikTok ↗</a>
     </div>
   </div>
@@ -430,11 +392,11 @@
       <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-top-row">
         <h2 class="hero-roles text-foreground uppercase font-display hero-role-font">
-          <div class="reveal-line-wrap"><span class="reveal-line" style="transition-delay: 300ms">UI/UX Designer</span></div>
+          <div class="reveal-line-wrap"><span class="reveal-line" style="transition-delay: 300ms">AI · Web · UI/UX</span></div>
           <div class="reveal-line-wrap"><span class="reveal-line" style="transition-delay: 380ms">&amp; Editor</span></div>
         </h2>
         <p class="hero-desc text-body text-muted fade-slide-up" style="transition-delay: 500ms">
-          Portfolio của tôi: thiết kế giao diện, dựng video và những sản phẩm đã làm — mỗi thứ đều kèm minh chứng để bạn tự xem.
+          Nghiên cứu AI (Computer Vision), làm web, thiết kế UI/UX và dựng video — mỗi sản phẩm đều kèm ảnh và link gốc để bạn tự xem.
         </p>
       </div>
       
@@ -523,7 +485,7 @@
             </div>
             <div class="id-name">Lê Hoàng <span class="text-accent">Vũ</span></div>
             <div class="id-meta">
-              <span class="eyebrow-text" style="line-height: 1.6;">UI/UX Designer<br>Editor</span>
+              <span class="eyebrow-text" style="line-height: 1.6;">AI Research · Web Dev<br>UI/UX · Editor</span>
               <span class="id-barcode" aria-hidden="true"></span>
             </div>
             <div class="id-glare" aria-hidden="true"></div>
@@ -556,6 +518,10 @@
             <h3 class="block-title reveal-on-scroll fade-slide-up"><span class="block-title-num">B</span>Kinh nghiệm</h3>
             <ul style="margin-top: 1.5rem;">
               <li class="exp-row reveal-on-scroll fade-slide-up">
+                <div class="exp-head"><span class="exp-role">Sinh viên nghiên cứu AI — Computer Vision</span><span class="exp-dur">2024 — nay</span></div>
+                <div class="exp-bar" style="--p: 1"></div>
+              </li>
+              <li class="exp-row reveal-on-scroll fade-slide-up">
                 <div class="exp-head"><span class="exp-role">Thực tập Web Developer</span><span class="exp-dur">1 năm</span></div>
                 <div class="exp-bar" style="--p: 1"></div>
               </li>
@@ -576,15 +542,15 @@
             <div class="skill-groups">
               <div>
                 <div class="eyebrow-text">Kỹ năng</div>
-                <ul class="chip-list"><li class="chip">Thiết kế</li><li class="chip">Lập trình web</li><li class="chip">Edit video</li></ul>
+                <ul class="chip-list"><li class="chip">AI / Computer Vision</li><li class="chip">Lập trình web</li><li class="chip">Thiết kế UI/UX</li><li class="chip">Edit video</li></ul>
               </div>
               <div>
-                <div class="eyebrow-text">Công cụ thiết kế</div>
-                <ul class="chip-list"><li class="chip">Figma</li><li class="chip">Wix</li><li class="chip">CapCut</li></ul>
+                <div class="eyebrow-text">Công cụ</div>
+                <ul class="chip-list"><li class="chip">PyTorch / YOLO</li><li class="chip">OpenCV</li><li class="chip">Three.js</li><li class="chip">Figma</li><li class="chip">Wix Studio</li><li class="chip">CapCut</li></ul>
               </div>
               <div>
                 <div class="eyebrow-text">Ngôn ngữ lập trình</div>
-                <ul class="chip-list"><li class="chip">JavaScript</li><li class="chip">Python</li></ul>
+                <ul class="chip-list"><li class="chip">Python</li><li class="chip">JavaScript</li><li class="chip">C++</li><li class="chip">Java</li></ul>
               </div>
             </div>
           </div>
@@ -592,83 +558,67 @@
       </div>
     </section>
 
-    <!-- ACHIEVEMENTS -->
-    <section id="achievements" class="section">
-      <div class="eyebrow"><span class="eyebrow-dot"></span><span class="eyebrow-text">Thành tích &amp; Minh chứng</span></div>
+    <!-- WORK: AI Research / Web Dev / UI-UX / Editor (cards rendered from WORK data in the script) -->
+    <section id="work" class="section">
+      <div class="eyebrow"><span class="eyebrow-dot"></span><span class="eyebrow-text">Dự án &amp; Minh chứng</span></div>
       <h2 class="section-heading-font font-display uppercase text-foreground reveal-on-scroll" style="margin-top: 1.5rem;">
-        <div class="reveal-line-wrap"><span class="reveal-line" style="transition-delay: 0ms">Minh chứng</span></div>
-        <div class="reveal-line-wrap"><span class="reveal-line text-accent" style="transition-delay: 90ms">thay lời nói.</span></div>
+        <div class="reveal-line-wrap"><span class="reveal-line" style="transition-delay: 0ms">Bốn mảng</span></div>
+        <div class="reveal-line-wrap"><span class="reveal-line text-accent" style="transition-delay: 90ms">tôi làm.</span></div>
       </h2>
       <p class="text-lead text-muted fade-slide-up reveal-on-scroll" style="margin-top: 2rem; max-width: 46ch;">
-        Chọn một hạng mục hoặc kéo vòng thẻ để xoay, rồi bấm “Xem minh chứng” để mở.
+        Bấm vào từng thẻ để xem chi tiết, số liệu và link gốc của sản phẩm.
       </p>
+      <nav class="work-jump fade-slide-up reveal-on-scroll" aria-label="Đi tới mảng">
+        <a class="chip" href="#ai">01 · AI Research<b data-count="ai"></b></a>
+        <a class="chip" href="#web">02 · Web Dev<b data-count="web"></b></a>
+        <a class="chip" href="#uiux">03 · UI/UX Design<b data-count="uiux"></b></a>
+        <a class="chip" href="#editor">04 · Editor<b data-count="editor"></b></a>
+      </nav>
 
-      <div class="grid-12 proof-grid">
-        <ul class="col-5 proof-tabs reveal-on-scroll fade-slide-up" role="tablist" aria-label="Hạng mục minh chứng">
-          <li><button class="proof-tab is-active" role="tab" aria-selected="true" aria-controls="proof-face-0"><span class="proof-tab-index">01</span><div><div class="proof-tab-name">Github</div><div class="proof-tab-sub">Mã nguồn dự án</div></div><span class="proof-tab-rule"></span></button></li>
-          <li><button class="proof-tab" role="tab" aria-selected="false" aria-controls="proof-face-1"><span class="proof-tab-index">02</span><div><div class="proof-tab-name">Paper AI</div><div class="proof-tab-sub">Nghiên cứu khoa học</div></div><span class="proof-tab-rule"></span></button></li>
-          <li><button class="proof-tab" role="tab" aria-selected="false" aria-controls="proof-face-2"><span class="proof-tab-index">03</span><div><div class="proof-tab-name">Landing page</div><div class="proof-tab-sub">Sản phẩm web</div></div><span class="proof-tab-rule"></span></button></li>
-          <li><button class="proof-tab" role="tab" aria-selected="false" aria-controls="proof-face-3"><span class="proof-tab-index">04</span><div><div class="proof-tab-name">Thiết kế Figma</div><div class="proof-tab-sub">UI/UX &amp; prototype</div></div><span class="proof-tab-rule"></span></button></li>
-          <li><button class="proof-tab" role="tab" aria-selected="false" aria-controls="proof-face-4"><span class="proof-tab-index">05</span><div><div class="proof-tab-name">Edit Video</div><div class="proof-tab-sub">Dựng &amp; hậu kỳ</div></div><span class="proof-tab-rule"></span></button></li>
-          <li><button class="proof-tab" role="tab" aria-selected="false" aria-controls="proof-face-5"><span class="proof-tab-index">06</span><div><div class="proof-tab-name">Thiết kế Poster</div><div class="proof-tab-sub">Ấn phẩm đồ hoạ</div></div><span class="proof-tab-rule"></span></button></li>
-        </ul>
+      <div class="work-cat" id="ai">
+        <header class="work-head reveal-on-scroll fade-slide-up">
+          <span class="work-num">01</span>
+          <div>
+            <h3 class="work-title">AI Research</h3>
+            <p class="work-desc text-body text-muted">Computer Vision cho nông nghiệp: xây dữ liệu, huấn luyện và cải tiến kiến trúc YOLO, rồi đóng gói thành phần mềm chạy được. 1 bài tác giả chính, 2 bài đồng tác giả, 1 khoá luận.</p>
+          </div>
+          <a class="btn-pill" href="https://github.com/hvu2104" target="_blank" rel="noreferrer noopener">Github <span class="text-accent">↗</span></a>
+        </header>
+        <div class="work-grid" data-grid="ai"></div>
+      </div>
 
-        <div class="col-7 reveal-on-scroll fade-scale-in">
-          <div class="proof-stage" id="proof-stage">
-            <div class="proof-ring" id="proof-ring">
-              <article class="proof-face is-active" id="proof-face-0" role="tabpanel" style="--i: 0">
-                <div class="proof-face-top"><span class="proof-num">01</span><span class="eyebrow-text">Mã nguồn</span></div>
-                <div class="proof-glyph" aria-hidden="true">{ }</div>
-                <h3 class="proof-title">Github</h3>
-                <p class="text-body text-muted">Kho mã nguồn các dự án cá nhân, bài tập lớn và sản phẩm trong quá trình thực tập.</p>
-                <a class="proof-cta" href="https://github.com/hvu2104" target="_blank" rel="noreferrer noopener">Xem minh chứng <span class="text-accent">↗</span></a>
-              </article>
-              <article class="proof-face" id="proof-face-1" role="tabpanel" style="--i: 1">
-                <div class="proof-face-top"><span class="proof-num">02</span><span class="eyebrow-text">Nghiên cứu</span></div>
-                <div class="proof-glyph" aria-hidden="true">AI</div>
-                <h3 class="proof-title">Paper AI</h3>
-                <p class="text-body text-muted">Bài báo và công trình nghiên cứu trong lĩnh vực Trí tuệ nhân tạo.</p>
-                <a class="proof-cta" href="https://drive.google.com/drive/folders/1uUAfWQvzZz_U4JRmmeS3ohRZDb_9_JTN?hl=vi" target="_blank" rel="noreferrer noopener">Xem minh chứng <span class="text-accent">↗</span></a>
-              </article>
-              <article class="proof-face" id="proof-face-2" role="tabpanel" style="--i: 2">
-                <div class="proof-face-top"><span class="proof-num">03</span><span class="eyebrow-text">Web</span></div>
-                <div class="proof-glyph" aria-hidden="true" style="font-size: 6rem;">www</div>
-                <h3 class="proof-title">Landing page</h3>
-                <p class="text-body text-muted">Các landing page đã thiết kế và dựng trên Wix Studio.</p>
-                <div class="proof-ctas"><a class="proof-cta" href="https://nguyenan6002.wixstudio.com/my-site-9" target="_blank" rel="noreferrer noopener">Trang 01 <span class="text-accent">↗</span></a><a class="proof-cta" href="https://ngngocanh2806.wixstudio.com/my-site-7" target="_blank" rel="noreferrer noopener">Trang 02 <span class="text-accent">↗</span></a><a class="proof-cta" href="https://23020234.wixstudio.com/my-site-7-copy" target="_blank" rel="noreferrer noopener">Trang 03 <span class="text-accent">↗</span></a></div>
-              </article>
-              <article class="proof-face" id="proof-face-3" role="tabpanel" style="--i: 3">
-                <div class="proof-face-top"><span class="proof-num">04</span><span class="eyebrow-text">UI/UX</span></div>
-                <div class="proof-glyph" aria-hidden="true">UI</div>
-                <h3 class="proof-title">Figma</h3>
-                <p class="text-body text-muted">Wireframe, design system và prototype tương tác trên Figma.</p>
-                <a class="proof-cta" href="https://www.figma.com/design/yPXs1Yepu4mPN5xHEi4PWl/HVSinh-Remake?t=tDBVrInwYkALdo4g-1" target="_blank" rel="noreferrer noopener">Xem minh chứng <span class="text-accent">↗</span></a>
-              </article>
-              <article class="proof-face" id="proof-face-4" role="tabpanel" style="--i: 4">
-                <div class="proof-face-top"><span class="proof-num">05</span><span class="eyebrow-text">Video</span></div>
-                <div class="proof-media">
-                  <video src="../videos/banh-bac-dau-preview.mp4" poster="../videos/banh-bac-dau-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-                </div>
-                <h3 class="proof-title">Edit Video</h3>
-                <p class="text-body text-muted">7 video, nổi bật nhất là “Love Game”.</p>
-                <div class="proof-ctas"><button class="proof-cta" type="button" data-lightbox-video="../videos/love-game-pixel.mp4"><span class="text-accent">★</span> Tốt nhất</button><button class="proof-cta" type="button" data-lightbox-template="video-list">Tất cả video <span class="text-accent">(7)</span></button></div>
-              </article>
-              <article class="proof-face" id="proof-face-5" role="tabpanel" style="--i: 5">
-                <div class="proof-face-top"><span class="proof-num">06</span><span class="eyebrow-text">Đồ hoạ</span></div>
-                <button class="proof-media is-poster" type="button" data-lightbox-img="../images/posters/logic-sang-tao.jpg" data-lightbox-alt="Poster “Logic × Sáng tạo”" aria-label="Phóng to poster">
-                  <img src="../images/posters/logic-sang-tao-thumb.jpg" alt="" loading="lazy" />
-                </button>
-                <h3 class="proof-title">Poster</h3>
-                <p class="text-body text-muted">Poster “Logic × Sáng tạo”.</p>
-                <button class="proof-cta" type="button" data-lightbox-img="../images/posters/logic-sang-tao.jpg" data-lightbox-alt="Poster “Logic × Sáng tạo”">Xem poster <span class="text-accent">↗</span></button>
-              </article>
-            </div>
+      <div class="work-cat" id="web">
+        <header class="work-head reveal-on-scroll fade-slide-up">
+          <span class="work-num">02</span>
+          <div>
+            <h3 class="work-title">Web Dev</h3>
+            <p class="work-desc text-body text-muted">Website doanh nghiệp, web app, landing page (code tay, Three.js, Wix Studio) và thiệp mời web — tất cả đang chạy online.</p>
           </div>
-          <div class="proof-controls">
-            <span class="proof-hint" aria-hidden="true">← Kéo để xoay →</span>
-            <span class="proof-counter" id="proof-counter">01 / 06</span>
+        </header>
+        <div class="work-grid" data-grid="web"></div>
+      </div>
+
+      <div class="work-cat" id="uiux">
+        <header class="work-head reveal-on-scroll fade-slide-up">
+          <span class="work-num">03</span>
+          <div>
+            <h3 class="work-title">UI/UX Design</h3>
+            <p class="work-desc text-body text-muted">Hệ thống quản trị, app mobile, design system và concept triển lãm trên Figma, cùng ấn phẩm đồ hoạ.</p>
           </div>
-        </div>
+        </header>
+        <div class="work-grid" data-grid="uiux"></div>
+      </div>
+
+      <div class="work-cat" id="editor">
+        <header class="work-head reveal-on-scroll fade-slide-up">
+          <span class="work-num">04</span>
+          <div>
+            <h3 class="work-title">Editor</h3>
+            <p class="work-desc text-body text-muted">MV, lyric video, vlog sự kiện, quảng cáo, video gym/PT và phim tài liệu — bấm để xem trực tiếp.</p>
+          </div>
+          <a class="btn-pill" href="https://www.tiktok.com/@leeminwho2104" target="_blank" rel="noreferrer noopener">TikTok <span class="text-accent">↗</span></a>
+        </header>
+        <div class="work-grid is-portrait" data-grid="editor"></div>
       </div>
     </section>
   </main>
@@ -678,22 +628,6 @@
     <button class="lightbox-close" type="button" aria-label="Đóng">✕</button>
     <div class="lightbox-body" id="lightbox-body"></div>
   </dialog>
-
-  <!-- Edit Video list, opened inside the lightbox -->
-  <template id="video-list">
-    <div class="video-list">
-      <div class="eyebrow"><span class="eyebrow-dot"></span><span class="eyebrow-text">Edit Video · 7 sản phẩm</span></div>
-      <ul>
-        <li><button type="button" data-lightbox-video="../videos/love-game-pixel.mp4"><span class="vl-num">01</span><span class="vl-title">Love Game — Sản phẩm tốt nhất</span><span class="vl-tag">★ Best</span></button></li>
-        <li><button type="button" data-lightbox-video="../videos/nhung-dua-tre.mp4"><span class="vl-num">02</span><span class="vl-title">Những đứa trẻ</span><span class="vl-tag">9:16</span></button></li>
-        <li><button type="button" data-lightbox-video="../videos/fpt-tecno-esports.mp4"><span class="vl-num">03</span><span class="vl-title">FPT Shop × TECNO Esports</span><span class="vl-tag">9:16</span></button></li>
-        <li><button type="button" data-lightbox-video="../videos/bua-yeu-neon.mp4"><span class="vl-num">04</span><span class="vl-title">Bùa yêu neon</span><span class="vl-tag">9:16</span></button></li>
-        <li><button type="button" data-lightbox-video="../videos/landmark81-gdu.mp4"><span class="vl-num">05</span><span class="vl-title">Landmark 81 — GDU trong tôi</span><span class="vl-tag">16:9</span></button></li>
-        <li><button type="button" data-lightbox-video="../videos/guest-intro-hatrang.mp4"><span class="vl-num">06</span><span class="vl-title">Guest intro — Hà Trang</span><span class="vl-tag">16:9</span></button></li>
-        <li><button type="button" data-lightbox-video="../videos/banh-bac-dau.mp4"><span class="vl-num">07</span><span class="vl-title">Bánh bạc đẩu</span><span class="vl-tag">16:9</span></button></li>
-      </ul>
-    </div>
-  </template>
 
   <script type="module">
     import Lenis from "lenis";
@@ -796,123 +730,164 @@
       });
     }
     tilt(document.getElementById('id-stage'), document.getElementById('id-card'), 24);
-    tilt(document.getElementById('proof-stage'), document.getElementById('proof-ring'), 14);
 
-    // --- 6. ACHIEVEMENTS CAROUSEL ---
-    const proofTabs = [...document.querySelectorAll('.proof-tab')];
-    const proofFaces = [...document.querySelectorAll('.proof-face')];
-    const proofRing = document.getElementById('proof-ring');
-    const proofCounter = document.getElementById('proof-counter');
-    const proofTabList = document.querySelector('.proof-tabs');
-    const proofStage = document.getElementById('proof-stage');
-    const pad = (n) => String(n).padStart(2, '0');
-    let proofIndex = 0, proofAngle = 0;
+    // --- 6. WORK: data + cards + detail panel ---
+    const W = '../images/work/', V = '../videos/';
+    const PAPERS = 'https://drive.google.com/drive/folders/1aqw_ZRprHcV5qvV1UGHtV3PT-cuIz0ea';
+    const gh = (repo) => `https://hvu2104.github.io/${repo}/`;
+    const site = (title, tag, img, href, badge) => ({ title, tag, img: W + `web-${img}.jpg`, badge, links: [{ label: 'Mở website', href }] });
+    const vid = (title, tag, file, portrait, badge, hot) => ({ title, tag, img: V + `${file}-poster.jpg`, video: V + `${file}.mp4`, portrait, badge, hot });
 
-    function selectProof(i, focusTab = false) {
-      const n = proofFaces.length;
-      i = (i + n) % n;
-      let delta = (i - proofIndex + n) % n;
-      if (delta > n / 2) delta -= n; // rotate the short way round
-      proofAngle -= delta * 360 / n;
-      proofIndex = i;
-      proofRing.style.setProperty('--angle', `${proofAngle}deg`);
-      proofTabs.forEach((t, k) => {
-        t.classList.toggle('is-active', k === i);
-        t.setAttribute('aria-selected', k === i);
-        t.tabIndex = k === i ? 0 : -1;
-      });
-      proofFaces.forEach((f, k) => {
-        f.classList.toggle('is-active', k === i);
-        f.querySelectorAll('.proof-cta, button.proof-media').forEach(c => { c.tabIndex = k === i ? 0 : -1; });
-        const v = f.querySelector('video');
-        if (v) k === i && !reducedMotion ? v.play().catch(() => {}) : v.pause();
-      });
-      proofCounter.textContent = `${pad(i + 1)} / ${pad(n)}`;
-      // keep the active pill centred when tabs become a horizontal strip (mobile); no-op otherwise
-      proofTabList.scrollTo({ left: proofTabs[i].offsetLeft - (proofTabList.clientWidth - proofTabs[i].offsetWidth) / 2, behavior: reducedMotion ? 'auto' : 'smooth' });
-      if (focusTab) proofTabs[i].focus();
+    const WORK = {
+      ai: { label: 'AI Research', items: [
+        { title: 'Đếm bọ hà khoai lang bằng YOLO', tag: 'Tác giả chính · Tạp chí KH&CN ĐH Công nghệ Đông Á', badge: 'Tác giả chính', hot: true, img: W + 'ai-boha.jpg',
+          desc: 'Benchmark YOLOv8 → YOLOv11 để nhận diện và đếm bọ hà trong bẫy dính, phục vụ quản lý sâu hại khoai lang. Dữ liệu 334 ảnh với 18.509 nhãn gán bằng CVAT, huấn luyện trên Kaggle (2×T4); mô hình tốt nhất được đóng gói thành phần mềm đếm côn trùng.',
+          stats: ['YOLOv11n', 'mAP50 98,77%', 'mAP50-95 77,15%', '2,65M tham số', '6,6 GFLOPs'],
+          links: [{ label: 'DOI 10.65153/jbbpgc25', href: 'https://doi.org/10.65153/jbbpgc25' }, { label: 'Bản PDF', href: PAPERS }] },
+        { title: 'Cải tiến YOLOv8s nhận diện hạt thóc nảy mầm', tag: 'Khoá luận tốt nghiệp 2026 · GVHD TS. Chu Đức Hà', badge: 'Khoá luận', img: W + 'ai-thesis.jpg',
+          desc: 'Tối ưu trích xuất và hợp nhất đặc trưng cho vật thể rất nhỏ, mật độ dày trên đĩa Petri: bỏ tầng P5, thêm đầu dò P2, C2f + Coordinate Attention, neck BiFPN-lite, thu gọn reg_max. Dữ liệu 940 ảnh / 32.381 đối tượng, tăng cường copy-paste để giảm mất cân bằng lớp.',
+          stats: ['mAP50 0,986', 'mAP50-95 0,843', '11,1M → 2,76M tham số', '5,9 MB', 'MAE tỷ lệ nảy mầm 3,31 điểm %'],
+          links: [{ label: 'Bản PDF', href: PAPERS }] },
+        { title: 'Hệ phân tích kích thước hạt thóc', tag: 'Đồng tác giả · TNU Journal of Science and Technology 2025', badge: 'Đồng tác giả', img: W + 'ai-paddy.svg',
+          desc: 'Hệ thống đo kích thước hạt thóc phục vụ chọn giống: so sánh YOLOv8 với U-Net, U-Net++ và ResNet; phần mềm Java/JavaFX chạy trên Linux, điều khiển máy ảnh qua gphoto2.',
+          stats: ['mAP50 0,99', 'mAP50-95 0,91', 'Dice 0,98', 'MAE 0,38 mm', '3,4 s/ảnh'],
+          links: [{ label: 'DOI 10.34238/tnu-jst.12049', href: 'https://doi.org/10.34238/tnu-jst.12049' }, { label: 'Bản PDF', href: PAPERS }] },
+        { title: 'Ước tính nitơ cây xà lách trên thiết bị biên', tag: 'Đồng tác giả · Tạp chí KH CNTT&TT (PTIT) 2024', badge: 'Đồng tác giả', img: W + 'ai-lettuce.svg',
+          desc: 'Camera đa phổ gắn Raspberry Pi 4B, đặc trưng Instance-MIR + SVR để ước tính hàm lượng nitơ; dữ liệu đồng bộ Firebase, hiển thị trên dashboard ThingsBoard IoT, giao diện Tkinter.',
+          stats: ['R² 0,98', 'MSE 0,4', 'Raspberry Pi 4B', 'ThingsBoard IoT'],
+          links: [{ label: 'Bản PDF', href: PAPERS }] },
+        { ...site('DeepCheck ULIS', 'Công cụ AI · kiểm tra ảnh deepfake', 'dao-hanh-linh', gh('Dao-Hanh-Linh'), 'Công cụ AI'),
+          desc: 'Web app giúp sinh viên kiểm tra ảnh/khuôn mặt có dấu hiệu deepfake trước khi tin và chia sẻ.' },
+        { ...site('Journio', 'Công cụ AI · nhật ký phản tư thông minh', 'ulis-ai', gh('Ulis_AI'), 'Công cụ AI'),
+          desc: 'Nhật ký phản tư mỗi ngày, có AI gợi ý câu hỏi và tóm tắt cảm xúc.' },
+      ] },
+      web: { label: 'Web Dev', limit: 9, items: [
+        site('Hương Việt Sinh', 'Website doanh nghiệp · thực tập 12 tháng', 'huongvietsinh', 'https://huongvietsinh.com.vn', 'Doanh nghiệp'),
+        site('Booth Hiểu Da Mình 3D', 'Three.js · mô phỏng triển lãm Senvielab', 'senvie3js', gh('Senvie3js'), '3D'),
+        site('Nét Áo Rồng Tiên', 'Landing page · cổ phục Việt', 'anh-thu-vu', gh('Anh-Thu-Vu')),
+        site('DeepCheck ULIS', 'Web app · kiểm tra deepfake', 'dao-hanh-linh', gh('Dao-Hanh-Linh')),
+        site('Journio', 'Web app · nhật ký phản tư AI', 'ulis-ai', gh('Ulis_AI')),
+        site('U-PGEON', 'Web app · gom tri thức, nối hành trình', 'kimchi', gh('Kimchi')),
+        site('TeamMatch', 'Web app · ghép nhóm làm bài', 'minhchau', gh('MinhChau')),
+        site('Skill Swap', 'Landing page · trao đổi kỹ năng', 'skillswap', gh('SkillSwap')),
+        site('ULIS Speakout', 'Landing page · tự tin nói trước đám đông', 'tuanminh', gh('TuanMinh')),
+        site('Cultural Companion', 'Landing page · Hà Nội qua từng ngõ nhỏ', 'ulis-visit', gh('Ulis-Visit')),
+        site('Mặc Gì', 'Web app · gợi ý trang phục theo thời tiết', 'ulismacgi', gh('UlisMacGi-')),
+        site('UniEvent', 'Web app · kết nối sự kiện sinh viên', 'vnuevent', gh('vnuevent')),
+        site('ULIS MindCare', 'Web app · nhật ký tâm trạng', 'mindcare', gh('mindcare')),
+        site('Thử thách 7 ngày gắn kết', 'Web app · U Homespace', 'ulis-streak', gh('Ulis_Streak')),
+        site('ULIS SunSome', 'Landing page', 'ulis-sunsome', gh('Ulis_SunSome')),
+        site('VYRA Network', 'Web app · UTA', 'uta', gh('UTA')),
+        site('FTUCam', 'Web app · máy ảnh trên trình duyệt', 'ftucam', gh('FTUCam')),
+        site('Welcome to ULIS', 'Wix Studio · landing page', 'wix-ulis', 'https://phuongthaiulis.wixstudio.com/my-site-7', 'Wix'),
+        site('Trạm ký ức thập kỷ', 'Wix Studio · hiệu ứng không gian', 'wix-space', 'https://ln618082.wixstudio.com/my-site-6', 'Wix'),
+        site('Cut the time, keep the taste', 'Wix Studio · F&B', 'wix-tran', 'https://nguyenan6002.wixstudio.com/my-site-9', 'Wix'),
+        site('Center Scout', 'Wix Studio · tìm trung tâm IELTS', 'wix-centerscout', 'https://tieuletf2.wixstudio.com/centerscout', 'Wix'),
+        site('Ngọc Anh', 'Wix Studio · landing page', 'wix-ngocanh', 'https://ngngocanh2806.wixstudio.com/my-site-7', 'Wix'),
+        site('Our First Date', 'Thiệp mời web', 'invitation', gh('Invitation'), 'Thiệp'),
+        site('Đi chơi với anh nhé?', 'Thiệp mời web', 'invite-an', gh('Invite-An'), 'Thiệp'),
+        site('A little invitation', 'Thiệp mời web · cinematic', 'invite', gh('invite'), 'Thiệp'),
+      ] },
+      uiux: { label: 'UI/UX Design', items: [
+        { title: 'Senvielab — Design system', tag: 'Figma · design system & bộ nhận diện', badge: 'Mới nhất', hot: true, img: W + 'ui-senvie-ds.jpg', full: '../images/work/ui-senvie-ds.jpg',
+          desc: 'Hệ thống thiết kế cho Senvielab: màu, typography, component và ứng dụng lên các ấn phẩm của chiến dịch.',
+          links: [{ label: 'Mở Figma', href: 'https://www.figma.com/design/pXgISxWweRiNap7MKoMxbr/Senvielab_ev1' }] },
+        { title: 'Hiểu Da Mình — Concept triển lãm', tag: 'Figma · concept & slide pitch', img: W + 'ui-hieudaminh.jpg',
+          desc: 'Concept chuỗi 3 triển lãm “Nhận ra → Thấu hiểu → Duy trì” cho Senvielab × HTP Pharma, kèm bản mô phỏng booth 3D.',
+          links: [{ label: 'Mở Figma', href: 'https://www.figma.com/design/pXgISxWweRiNap7MKoMxbr/Senvielab_ev1' }, { label: 'Xem booth 3D', href: gh('Senvie3js') }] },
+        { title: 'HVSinh — Hệ thống quản trị nông nghiệp', tag: 'Figma · web admin · Hương Việt Sinh', img: W + 'ui-hvsinh.jpg',
+          desc: 'Thiết kế lại hệ thống quản trị: vật tư nông nghiệp, tài khoản, phân quyền, sổ sản lượng và bộ component dùng chung.',
+          links: [{ label: 'Mở Figma', href: 'https://www.figma.com/design/yPXs1Yepu4mPN5xHEi4PWl/HVSinh-Remake' }] },
+        { title: 'Sticky Trap', tag: 'Figma · app mobile giám sát bẫy dính', img: W + 'ui-sticky-trap.jpg',
+          desc: 'App theo dõi bẫy dính côn trùng ngoài đồng ruộng, gắn với mô hình AI đếm côn trùng.',
+          links: [{ label: 'Mở Figma', href: 'https://www.figma.com/design/qPOAeQT7aVFcRjjVIM0fb6/Sticky-Trap' }] },
+        { title: '4Month', tag: 'Figma · app mobile', img: W + 'ui-4month.jpg',
+          desc: 'Bộ màn hình app mobile tông xanh, từ onboarding đến các luồng chính.',
+          links: [{ label: 'Mở Figma', href: 'https://www.figma.com/design/NvYvVpwxLDhHjJKqrX29FO/4Month' }] },
+        { title: 'Poster “Logic × Sáng tạo”', tag: 'Đồ hoạ · poster', img: '../images/posters/logic-sang-tao-thumb.jpg', full: '../images/posters/logic-sang-tao.jpg',
+          desc: 'Poster sự kiện kết hợp ngôn ngữ kỹ thuật và sáng tạo.' },
+      ] },
+      editor: { label: 'Editor', limit: 8, items: [
+        vid('Love Game', 'MV pixel art', 'love-game-pixel', true, '★ Nổi bật', true),
+        vid('Whodunit?', 'Phim tài liệu · 10 phút', 'whodunit', false, 'Mới'),
+        vid('TheraHome', 'Quảng cáo sức khoẻ · 2 phút 46', 'therahome', true, 'Mới'),
+        vid('Nữ chính', 'Edit nhân vật', 'nu-chinh', false),
+        vid('Gym tour Kim Phụng', 'Video gym / PT', 'gym-tour', true),
+        vid('Back day', 'Video gym / PT', 'back-day', true),
+        vid('Mất tích', 'Lyric video 9:16', 'mat-tich', true),
+        vid('Công việc đầu tiên', 'TikTok · AI voice', 'first-job', true),
+        vid('Haru', 'Vlog nhóm', 'haru', false),
+        vid('Những đứa trẻ', 'Short film 9:16', 'nhung-dua-tre', true),
+        vid('FPT Shop × TECNO Esports', 'Vlog sự kiện brand', 'fpt-tecno-esports', true),
+        vid('Bùa yêu neon', 'Lyric video', 'bua-yeu-neon', true),
+        vid('Landmark 81 — GDU trong tôi', 'Vlog', 'landmark81-gdu', false),
+        vid('Guest intro — Hà Trang', 'Intro khách mời', 'guest-intro-hatrang', false),
+        vid('Bánh bạc đẩu', 'Quảng cáo ẩm thực', 'banh-bac-dau', false),
+        vid('Lê Hoàng Vũ — Intro', 'Video giới thiệu bản thân', 'le-hoang-vu-intro', false),
+      ] },
+    };
+
+    for (const [cat, { items, limit }] of Object.entries(WORK)) {
+      const grid = document.querySelector(`[data-grid="${cat}"]`);
+      grid.innerHTML = items.map((it, i) => `
+        <button type="button" class="work-card fade-slide-up" data-work="${cat}:${i}"${limit && i >= limit ? ' hidden' : ''}>
+          <div class="work-cover">
+            ${it.badge ? `<span class="work-badge${it.hot ? ' is-hot' : ''}">${it.badge}</span>` : ''}
+            <img src="${it.img}" alt="" loading="lazy">
+          </div>
+          <div class="work-body"><div class="work-name">${it.title}</div><div class="work-tag">${it.tag}</div></div>
+        </button>`).join('');
+      grid.querySelectorAll('.work-card').forEach(c => observer.observe(c));
+      document.querySelector(`[data-count="${cat}"]`).textContent = items.length;
+      if (limit && items.length > limit) {
+        const more = document.createElement('button');
+        Object.assign(more, { type: 'button', className: 'btn-pill work-more', textContent: `Xem tất cả ${items.length} sản phẩm` });
+        more.addEventListener('click', () => { grid.querySelectorAll('[hidden]').forEach(c => c.hidden = false); more.remove(); });
+        grid.after(more);
+      }
     }
 
-    proofTabs.forEach((t, k) => {
-      t.addEventListener('click', () => selectProof(k));
-      t.addEventListener('keydown', (e) => {
-        const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-        if (step) { e.preventDefault(); selectProof(proofIndex + step, true); }
-      });
-    });
-    proofFaces.forEach((f, k) => f.addEventListener('click', () => { if (k !== proofIndex) selectProof(k); }));
-    selectProof(0);
-
-    // Drag / swipe to spin the ring; release snaps to the nearest face
-    const DRAG_DEG_PER_PX = 0.35, STEP_DEG = 360 / proofFaces.length;
-    let drag = null, suppressClick = false;
-    proofStage.addEventListener('dragstart', (e) => e.preventDefault());
-    proofStage.addEventListener('pointerdown', (e) => {
-      if (e.button === 0) drag = { id: e.pointerId, x: e.clientX, y: e.clientY, active: false };
-    });
-    proofStage.addEventListener('pointermove', (e) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.x;
-      if (!drag.active) {
-        if (Math.abs(dx) < 8) return;
-        if (Math.abs(e.clientY - drag.y) > Math.abs(dx)) { drag = null; return; } // vertical: let the page scroll
-        drag.active = true;
-        proofStage.setPointerCapture(e.pointerId);
-        proofRing.classList.add('is-dragging');
-      }
-      proofRing.style.setProperty('--angle', `${proofAngle + dx * DRAG_DEG_PER_PX}deg`);
-    });
-    function endDrag(e) {
-      if (!drag || e.pointerId !== drag.id) return;
-      if (drag.active) {
-        const dx = e.clientX - drag.x;
-        let steps = Math.round(dx * DRAG_DEG_PER_PX / STEP_DEG);
-        if (steps === 0 && Math.abs(dx) > 40) steps = Math.sign(dx); // short flick still moves one face
-        steps = Math.max(-2, Math.min(2, steps)); // selectProof takes the short way round, so stay under half a turn
-        proofRing.classList.remove('is-dragging');
-        suppressClick = true;
-        setTimeout(() => { suppressClick = false; });
-        selectProof(proofIndex - steps); // dragging right brings the previous face forward
-      }
-      drag = null;
+    function renderDetail(it, cat) {
+      const el = document.createElement('div');
+      el.className = 'detail' + (it.portrait ? ' is-portrait' : '');
+      const media = it.video
+        ? `<video src="${it.video}" poster="${it.img}" controls autoplay playsinline></video>`
+        : `<img src="${it.full || it.img}" alt="${it.title}">`;
+      el.innerHTML = `
+        <div class="detail-media">${media}</div>
+        <div class="detail-info">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span class="eyebrow-text">${WORK[cat].label}${it.badge ? ' · ' + it.badge : ''}</span></div>
+          <h3>${it.title}</h3>
+          <p class="text-body text-muted">${it.desc || it.tag}</p>
+          ${it.stats ? `<ul class="detail-stats">${it.stats.map(s => `<li class="chip">${s}</li>`).join('')}</ul>` : ''}
+          <div class="detail-links">${(it.links || []).map((l, k) => `<a class="btn-pill${k ? '' : ' is-primary'}" href="${l.href}" target="_blank" rel="noreferrer noopener">${l.label} ↗</a>`).join('')}</div>
+        </div>`;
+      return el;
     }
-    proofStage.addEventListener('pointerup', endDrag);
-    proofStage.addEventListener('pointercancel', endDrag);
-    proofStage.addEventListener('click', (e) => { if (suppressClick) { e.preventDefault(); e.stopPropagation(); } }, true);
 
     // --- 7. LIGHTBOX ---
     const lightbox = document.getElementById('lightbox');
     const lightboxBody = document.getElementById('lightbox-body');
-    document.addEventListener('click', (e) => {
-      const trigger = e.target.closest('[data-lightbox-img], [data-lightbox-video], [data-lightbox-embed], [data-lightbox-template]');
-      if (!trigger) return;
-      const d = trigger.dataset;
-      const fromList = !!trigger.closest('.video-list');
-      lightboxBody.replaceChildren();
-      if (d.lightboxImg) {
-        const img = document.createElement('img');
-        img.src = d.lightboxImg;
-        img.alt = d.lightboxAlt || '';
-        lightboxBody.append(img);
-      } else if (d.lightboxVideo) {
-        const video = document.createElement('video');
-        Object.assign(video, { src: d.lightboxVideo, controls: true, autoplay: true, playsInline: true });
-        lightboxBody.append(video);
-      } else if (d.lightboxEmbed) {
-        const frame = document.createElement('iframe');
-        Object.assign(frame, { src: d.lightboxEmbed, title: 'TikTok', allow: 'autoplay; fullscreen; encrypted-media', className: 'lightbox-embed' });
-        lightboxBody.append(frame);
-      } else {
-        lightboxBody.append(document.getElementById(d.lightboxTemplate).content.cloneNode(true));
-      }
-      if (fromList) {
-        const back = document.createElement('button');
-        Object.assign(back, { type: 'button', className: 'lightbox-back', textContent: '← Danh sách video' });
-        back.dataset.lightboxTemplate = 'video-list';
-        lightboxBody.prepend(back);
-      }
+    function openLightbox(...nodes) {
+      lightboxBody.replaceChildren(...nodes);
       lenis.stop();
       if (!lightbox.open) lightbox.showModal();
+    }
+    // certificate and other plain images
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-lightbox-img]');
+      if (!trigger) return;
+      const img = document.createElement('img');
+      img.src = trigger.dataset.lightboxImg;
+      img.alt = trigger.dataset.lightboxAlt || '';
+      openLightbox(img);
+    });
+    // project cards → detail panel (cover/video + description + links)
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-work]');
+      if (!card) return;
+      const [cat, i] = card.dataset.work.split(':');
+      openLightbox(renderDetail(WORK[cat].items[+i], cat));
     });
     lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
     lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); }); // backdrop
